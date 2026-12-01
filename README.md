@@ -1,11 +1,11 @@
-# Autolab – Creator-Studio für Kurzvideos
+# Clipsmith – Creator-Studio für Kurzvideos
 
 KI-Stimmen, Transkription, Video → Text, Text → Video mit KI und Veröffentlichen auf TikTok.
 Läuft komplett im Browser – kein Build, kein Konto.
 
-![Autolab](img/vorschau.jpg)
+![Clipsmith](img/vorschau.jpg)
 
-**Ausprobieren:** [Autolab auf claude.ai](https://claude.ai/artifact/U78fjngCGLE81yoB77a1y8) · lokal: `python3 -m http.server`
+**Ausprobieren:** [Clipsmith auf claude.ai](https://claude.ai/artifact/U78fjngCGLE81yoB77a1y8) · lokal: `python3 -m http.server`
 in diesem Ordner, dann http://localhost:8000 öffnen.
 
 **Neu:** 16 Video-Vorlagen mit 72 KI-Bildern – davon 6 lustige (Katze als Chef, sprechende Zimmerpflanze,
@@ -47,7 +47,7 @@ Große Dateien werden mit
 - **Daten:** Projekte in IndexedDB, Einstellungen in localStorage – alles nur auf dem eigenen Gerät.
 
 ```
-autolab/
+clipsmith/
 ├── index.html            App-Gerüst mit allen Ansichten
 ├── css/app.css           Design-System (hell/dunkel, responsiv)
 ├── js/core.js            Hilfen, Projekt-Datenbank, Navigation, Dialoge

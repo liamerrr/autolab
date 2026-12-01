@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut Autolab als eine einzige Datei für die Veröffentlichung als Claude-Artifact.
+"""Baut Clipsmith als eine einzige Datei für die Veröffentlichung als Claude-Artifact.
 
 Das Artifact bekommt beim Veröffentlichen ein eigenes HTML-Gerüst, darum enthält
 die Ausgabe kein <html>/<head>/<body>. CSS und alle Skripte werden eingebettet.
