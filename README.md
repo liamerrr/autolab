@@ -1,8 +1,15 @@
 # Autolab – Creator-Studio für Kurzvideos
 
 KI-Stimmen, Transkription, Video → Text, Text → Video mit KI und Veröffentlichen auf TikTok.
-Läuft komplett im Browser – kein Build, kein Konto. `autolab/index.html` über einen kleinen
-Webserver öffnen (z. B. `python3 -m http.server` im Ordner `autolab`, dann http://localhost:8000).
+Läuft komplett im Browser – kein Build, kein Konto.
+
+![Autolab](img/vorschau.jpg)
+
+**Ausprobieren:** [Autolab auf claude.ai](https://claude.ai/artifact/U78fjngCGLE81yoB77a1y8) · lokal: `python3 -m http.server`
+in diesem Ordner, dann http://localhost:8000 öffnen.
+
+**Neu:** 16 Video-Vorlagen mit 72 KI-Bildern – davon 6 lustige (Katze als Chef, sprechende Zimmerpflanze,
+Tierdoku über Studenten, Montag als Mensch, Toaster-Review, Hund vs. Postbote).
 
 ## Online öffnen
 
