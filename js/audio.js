@@ -55,8 +55,36 @@ if (LOCAL) for (const [k, v] of Object.entries(LOCAL.voices)) { const p = parseK
 /** Stimme, die wirklich benutzt wird: in der Claude-Ansicht die passende mitgelieferte */
 function realVoice(key) {
   if (!LOCAL || LOCAL.voices[key] || key === 'none') return key;
-  const g = (voiceInfo.get(key) || {}).g; const ks = Object.keys(LOCAL.voices);
-  return ks.find(k => LOCAL.voices[k].g === g) || ks[0];
+  const g = (voiceInfo.get(key) || {}).g, lang = langOf(key); const ks = Object.keys(LOCAL.voices);
+  return ks.find(k => langOf(k) === lang && LOCAL.voices[k].g === g) || ks.find(k => langOf(k) === lang) || ks.find(k => LOCAL.voices[k].g === g) || ks[0];
+}
+/* ---------- Lustige Stimmen-Charaktere ----------
+   Jeder Charakter ist eine Mischung aus Tempo, Tonhöhe, Ausdruck und Effekt – funktioniert
+   mit jeder Stimme. Tonhöhe ändert die Stimmlage, ohne das Tempo zu verändern. */
+const CHARACTERS = [
+  { id: 'normal', icon: '🙂', label: 'Normal', desc: 'Natürlich', tempo: 1, pitch: 1, expr: 1, fx: 'none' },
+  { id: 'tiktok', icon: '🎙', label: 'TikTok-Erzähler', desc: 'Schnell & klar', tempo: 1.14, pitch: 1.02, expr: 1.15, fx: 'none' },
+  { id: 'chipmunk', icon: '🐿', label: 'Chipmunk', desc: 'Hoch & hektisch', tempo: 1.15, pitch: 1.6, expr: 1.1, fx: 'none' },
+  { id: 'helium', icon: '🎈', label: 'Helium', desc: 'Ballon-Stimme', tempo: 1.05, pitch: 1.95, expr: 1, fx: 'none' },
+  { id: 'monster', icon: '👹', label: 'Monster', desc: 'Tief & gruselig', tempo: 0.9, pitch: 0.62, expr: 1, fx: 'hall' },
+  { id: 'trailer', icon: '🎬', label: 'Kino-Trailer', desc: '„In einer Welt …“', tempo: 0.86, pitch: 0.78, expr: 0.8, fx: 'hall' },
+  { id: 'doku', icon: '🦁', label: 'Tierdoku', desc: 'Ruhig & ehrfürchtig', tempo: 0.9, pitch: 0.9, expr: 0.65, fx: 'none' },
+  { id: 'sport', icon: '⚡', label: 'Sportreporter', desc: 'Aufgedreht', tempo: 1.32, pitch: 1.08, expr: 1.45, fx: 'mega' },
+  { id: 'robot', icon: '🤖', label: 'Roboter', desc: 'Piep. Bup.', tempo: 0.98, pitch: 0.95, expr: 0.6, fx: 'robot' },
+  { id: 'alien', icon: '👽', label: 'Alien', desc: 'Aus dem All', tempo: 1.05, pitch: 1.35, expr: 1.2, fx: 'echo' },
+  { id: 'phone', icon: '📞', label: 'Telefonstreich', desc: 'Durch den Hörer', tempo: 1.05, pitch: 1, expr: 1.1, fx: 'phone' },
+  { id: 'radio', icon: '📻', label: 'Oldie-Radio', desc: 'Kratzig & retro', tempo: 1, pitch: 0.95, expr: 1, fx: 'radio' },
+  { id: 'oma', icon: '👵', label: 'Oma erzählt', desc: 'Gaaanz langsam', tempo: 0.78, pitch: 1.06, expr: 0.7, fx: 'none' },
+  { id: 'slowmo', icon: '🐌', label: 'Zeitlupe', desc: 'Tief & zäh', tempo: 0.66, pitch: 0.8, expr: 0.9, fx: 'none' },
+  { id: 'turbo', icon: '🚀', label: 'Turbo', desc: 'Doppelte Speed', tempo: 1.75, pitch: 1.12, expr: 1.2, fx: 'none' }
+];
+const CHAR_KEYS = ['tempo', 'pitch', 'expr', 'fx'];
+function applyCharacter(id) {
+  const c = CHARACTERS.find(x => x.id === id) || CHARACTERS[0];
+  CHAR_KEYS.forEach(k => VS[k] = c[k]); VS.char = c.id; saveVS(); App.emit('character', c);
+}
+function currentCharacter() {
+  return CHARACTERS.find(c => CHAR_KEYS.every(k => typeof c[k] === 'number' ? Math.abs(VS[k] - c[k]) < 0.001 : VS[k] === c[k])) || null;
 }
 async function fetchParts(urls, onProg) {
   const bufs = []; let got = 0;

@@ -153,10 +153,8 @@
             <div class="emo" id="emoRow"></div>
             <div class="row" id="spkRow" hidden><input class="inp" style="width:110px" type="number" id="spkNum" min="0" value="0" aria-label="Sprecher-Nummer"><button class="btn small" id="spkRnd">🎲 Zufällig</button><span class="hint" id="spkInfo"></span></div>
           </div>
-          <label class="lab">Klang</label>
-          <div class="chips" id="presetChips">
-            <button data-preset="normal">Normal</button><button data-preset="hype">⚡ Hype</button><button data-preset="erzaehler">🎙 Erzähler</button><button data-preset="doku">🎬 Doku</button><button data-preset="chipmunk">🐿 Chipmunk</button><button data-preset="monster">👹 Monster</button>
-          </div>
+          <label class="lab">Lustige Stimmen-Charaktere</label>
+          <div class="chars" id="presetChips" role="group" aria-label="Stimmen-Charakter"></div>
           <div class="slider"><span>Tempo</span><input type="range" id="tempo" min="0.6" max="1.8" step="0.05" value="1"><output id="tempoO">1,00×</output></div>
           <div class="slider"><span>Tonhöhe</span><input type="range" id="pitch" min="0.6" max="1.7" step="0.02" value="1"><output id="pitchO" title="Halbtöne">±0</output></div>
           <div class="slider"><span>Ausdruck</span><input type="range" id="expr" min="0.2" max="1.6" step="0.05" value="1"><output id="exprO">100 %</output></div>
@@ -304,6 +302,8 @@
               <div>
                 <label class="lab">Stimme</label>
                 <div class="row" style="flex-wrap:nowrap"><select class="sel full" id="stVoice"></select><a class="btn small" href="#voice" title="Stimme fein einstellen"><span data-ic="gear"></span></a></div>
+                <label class="lab" for="stChar">Charakter</label>
+                <select class="sel full" id="stChar"></select>
                 <label class="lab">Untertitel</label>
                 <div class="chips" id="stCap"><button data-cap="pop">Pop</button><button data-cap="box">Box</button><button data-cap="line">Zeile</button><button data-cap="off">Aus</button></div>
                 <div class="row" style="margin-top:8px">

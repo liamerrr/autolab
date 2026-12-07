@@ -21,6 +21,10 @@ App.view('studio', {
     // Stimme
     this.fillVoices(); App.on('voicechange', () => this.fillVoices());
     $('#stVoice').onchange = e => { VS.slots.A.voice = e.target.value; VS.slots.A.sid = 0; saveVS(); this.markDirty(); };
+    $('#stChar').innerHTML = CHARACTERS.map(c => `<option value="${c.id}">${c.icon} ${esc(c.label)} – ${esc(c.desc)}</option>`).join('') + '<option value="" hidden>Eigene Einstellung</option>';
+    const syncChar = () => { const c = currentCharacter(); $('#stChar').value = c ? c.id : ''; };
+    $('#stChar').onchange = e => { if (e.target.value) { applyCharacter(e.target.value); this.markDirty(); } };
+    App.on('character', syncChar); syncChar();
     // Stil
     const st = this.style; const set = (k, v, redraw = true) => { st[k] = v; store.set('studioStyle', st); if (this.comp) { this.comp._chunks = null; } redraw && this.draw(this.time()); };
     const chips = (sel, attr, key) => { $$(sel + ' button').forEach(b => { b.setAttribute('aria-pressed', b.dataset[attr] === String(st[key])); b.onclick = () => { set(key, b.dataset[attr]); $$(sel + ' button').forEach(x => x.setAttribute('aria-pressed', x === b)); }; }); };
@@ -80,6 +84,7 @@ App.view('studio', {
     if (!skipAsk && (this.scenes.length || this.own) && !(await confirmBox('Vorlage laden?', 'Deine aktuellen Szenen werden ersetzt.', 'Vorlage laden'))) return;
     this.reset(); this.setMode('text');
     VS.slots.A.voice = t.voice; VS.slots.A.sid = 0; VS.dialog = false; saveVS(); this.fillVoices(); App.emit('voicechange');
+    applyCharacter(t.char || 'normal');
     Object.assign(this.style, STYLE_DEFAULT, t.style); store.set('studioStyle', this.style); this.syncStyle();
     this.scenes = t.scenes.map(([voiceover, headline, emoji]) => this.mkScene({ voiceover, headline, emoji }));
     this.meta = { title: t.name, caption: t.caption, hashtags: t.hashtags.slice() };

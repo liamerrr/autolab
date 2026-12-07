@@ -9,7 +9,7 @@ const TPL_IMG = (id, i) => `img/vorlagen/${id}-${i}.jpg`;
 const VIDEO_TEMPLATES = [
   /* ---------------- Lustig ---------------- */
   {
-    id: 'katze-chef', lang: 'de', fun: true, name: 'Meine Katze ist mein Chef', desc: 'POV-Comedy · 25 s', voice: 'de_DE-thorsten_emotional-medium',
+    id: 'katze-chef', lang: 'de', fun: true, name: 'Meine Katze ist mein Chef', desc: 'POV-Comedy · 25 s', voice: 'de_DE-thorsten_emotional-medium', char: 'normal',
     style: { bg: 'gradient', color: 6, vary: true, cap: 'pop', capWords: 2, font: 'anton', headlines: true, music: 'lofi', title: 'POV: Deine Katze ist dein Chef' },
     caption: 'Wer arbeitet hier eigentlich für wen? 🐱💼', hashtags: ['katze', 'katzenvideos', 'homeoffice', 'pov', 'lustig'],
     scenes: [
@@ -21,7 +21,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'pflanze', lang: 'de', fun: true, name: 'Meine Pflanze packt aus', desc: 'Comedy-Story · 25 s', voice: 'de_DE-thorsten_emotional-medium',
+    id: 'pflanze', lang: 'de', fun: true, name: 'Meine Pflanze packt aus', desc: 'Comedy-Story · 25 s', voice: 'de_DE-thorsten_emotional-medium', char: 'chipmunk',
     style: { bg: 'gradient', color: 3, vary: false, cap: 'box', capWords: 2, font: 'montserrat', headlines: true, music: 'lofi', title: 'Meine Zimmerpflanze packt aus 🌱' },
     caption: 'Sie hat nicht ganz unrecht 🌿', hashtags: ['pflanzen', 'zimmerpflanzen', 'plantlover', 'comedy', 'relatable'],
     scenes: [
@@ -32,7 +32,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'doku-student', lang: 'de', fun: true, name: 'Tierdoku: Der Student', desc: 'Doku-Parodie · 30 s', voice: 'de_DE-thorsten-high',
+    id: 'doku-student', lang: 'de', fun: true, name: 'Tierdoku: Der Student', desc: 'Doku-Parodie · 30 s', voice: 'de_DE-thorsten-high', char: 'doku',
     style: { bg: 'gradient', color: 3, vary: false, cap: 'line', capWords: 3, font: 'inter', headlines: false, music: 'ambient', title: 'Die wilde Natur: Der Student' },
     caption: 'Faszinierend. Einfach faszinierend. 🦁📚', hashtags: ['studentenleben', 'uni', 'doku', 'parodie', 'lustig'],
     scenes: [
@@ -44,7 +44,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'montag', lang: 'de', fun: true, name: 'Wenn Montag ein Mensch wäre', desc: 'Sketch · 20 s', voice: 'de_DE-karlsson-low',
+    id: 'montag', lang: 'de', fun: true, name: 'Wenn Montag ein Mensch wäre', desc: 'Sketch · 20 s', voice: 'de_DE-karlsson-low', char: 'trailer',
     style: { bg: 'gradient', color: 5, vary: true, cap: 'pop', capWords: 2, font: 'anton', headlines: true, music: 'pulse', title: 'Wenn Montag ein Mensch wäre' },
     caption: 'Jede. Woche. Wieder. 😩', hashtags: ['montag', 'relatable', 'arbeit', 'sketch', 'lustig'],
     scenes: [
@@ -55,7 +55,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'toaster', lang: 'de', fun: true, name: 'Der Toaster bewertet dich', desc: 'Comedy-Review · 20 s', voice: 'de_DE-pavoque-low',
+    id: 'toaster', lang: 'de', fun: true, name: 'Der Toaster bewertet dich', desc: 'Comedy-Review · 20 s', voice: 'de_DE-pavoque-low', char: 'robot',
     style: { bg: 'bars', color: 2, vary: true, cap: 'box', capWords: 2, font: 'montserrat', headlines: true, music: 'hype', title: 'Mein Toaster bewertet mein Frühstück' },
     caption: 'Er ist streng, aber fair 🍞🔥', hashtags: ['frühstück', 'comedy', 'küche', 'review', 'lustig'],
     scenes: [
@@ -66,7 +66,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'en-dog', lang: 'en', fun: true, name: 'My dog vs. the mailman (EN)', desc: 'Comedy · 20 s', voice: 'en_US-joe-medium',
+    id: 'en-dog', lang: 'en', fun: true, name: 'My dog vs. the mailman (EN)', desc: 'Comedy · 20 s', voice: 'en_US-joe-medium', char: 'tiktok',
     style: { bg: 'gradient', color: 4, vary: true, cap: 'pop', capWords: 2, font: 'anton', headlines: true, music: 'hype', title: 'My dog explains the mailman' },
     caption: 'He is not wrong 🐶📦', hashtags: ['dog', 'dogsoftiktok', 'funny', 'pov', 'pets'],
     scenes: [
@@ -78,7 +78,7 @@ const VIDEO_TEMPLATES = [
   },
   /* ---------------- Wissen & Alltag ---------------- */
   {
-    id: 'fakten', lang: 'de', name: '3 krasse Fakten', desc: 'Fakten-Liste · 30 s', voice: 'de_DE-thorsten-high',
+    id: 'fakten', lang: 'de', name: '3 krasse Fakten', desc: 'Fakten-Liste · 30 s', voice: 'de_DE-thorsten-high', char: 'tiktok',
     style: { bg: 'gradient', color: 1, vary: true, cap: 'pop', capWords: 2, font: 'montserrat', headlines: true, music: 'pulse', title: '' },
     caption: '3 Fakten, die du garantiert noch nicht kanntest 🤯', hashtags: ['fakten', 'wissen', 'lernenmittiktok', 'krass', 'fyp'],
     scenes: [
@@ -113,7 +113,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'review', lang: 'de', name: 'Produkt-Review', desc: 'Review · 30 s', voice: 'de_DE-thorsten-medium',
+    id: 'review', lang: 'de', name: 'Produkt-Review', desc: 'Review · 30 s', voice: 'de_DE-thorsten-medium', char: 'tiktok',
     style: { bg: 'bars', color: 0, vary: false, cap: 'pop', capWords: 2, font: 'montserrat', headlines: true, music: 'hype', title: '' },
     caption: 'Ehrliche Meinung nach 30 Tagen 👇', hashtags: ['review', 'tech', 'gadget', 'ehrlich', 'testbericht'],
     scenes: [
@@ -125,7 +125,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'mythos', lang: 'de', name: 'Mythos vs. Wahrheit', desc: 'Aufklärung · 35 s', voice: 'de_DE-ramona-low',
+    id: 'mythos', lang: 'de', name: 'Mythos vs. Wahrheit', desc: 'Aufklärung · 35 s', voice: 'de_DE-ramona-low', char: 'tiktok',
     style: { bg: 'gradient', color: 2, vary: true, cap: 'pop', capWords: 1, font: 'anton', headlines: true, music: 'pulse', title: 'Mythos oder Wahrheit?' },
     caption: 'Hättest du es gewusst? 😳', hashtags: ['mythos', 'fakten', 'wissenschaft', 'aufklärung', 'lernen'],
     scenes: [
@@ -149,7 +149,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'tipp', lang: 'de', name: 'Tipp des Tages', desc: 'Life-Hack · 20 s', voice: 'de_DE-eva_k-x_low',
+    id: 'tipp', lang: 'de', name: 'Tipp des Tages', desc: 'Life-Hack · 20 s', voice: 'de_DE-eva_k-x_low', char: 'tiktok',
     style: { bg: 'gradient', color: 3, vary: false, cap: 'box', capWords: 2, font: 'montserrat', headlines: true, music: 'lofi', title: 'Tipp des Tages' },
     caption: 'Dieser Trick spart dir jeden Tag Zeit ⏰', hashtags: ['lifehack', 'tipp', 'produktivität', 'alltag', 'hack'],
     scenes: [
@@ -160,7 +160,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'en-hack', lang: 'en', name: 'Life hack (EN)', desc: 'Tip · 20 s', voice: 'en_US-ryan-high',
+    id: 'en-hack', lang: 'en', name: 'Life hack (EN)', desc: 'Tip · 20 s', voice: 'en_US-ryan-high', char: 'tiktok',
     style: { bg: 'gradient', color: 1, vary: true, cap: 'pop', capWords: 2, font: 'montserrat', headlines: true, music: 'pulse', title: '' },
     caption: 'This saved me hours every week ⏰', hashtags: ['lifehack', 'productivity', 'tips', 'habits', 'fyp'],
     scenes: [
@@ -171,7 +171,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'en-facts', lang: 'en', name: 'Space facts (EN)', desc: 'Facts · 30 s', voice: 'en_GB-alan-medium',
+    id: 'en-facts', lang: 'en', name: 'Space facts (EN)', desc: 'Facts · 30 s', voice: 'en_GB-alan-medium', char: 'doku',
     style: { bg: 'orb', color: 5, vary: false, cap: 'line', capWords: 3, font: 'inter', headlines: true, music: 'ambient', title: 'Space is weird' },
     caption: 'Space is stranger than fiction 🪐', hashtags: ['space', 'science', 'facts', 'astronomy', 'learnontiktok'],
     scenes: [
@@ -183,7 +183,7 @@ const VIDEO_TEMPLATES = [
     ]
   },
   {
-    id: 'en-pov', lang: 'en', name: 'POV sketch (EN)', desc: 'Sketch · 20 s', voice: 'en_US-joe-medium',
+    id: 'en-pov', lang: 'en', name: 'POV sketch (EN)', desc: 'Sketch · 20 s', voice: 'en_US-joe-medium', char: 'tiktok',
     style: { bg: 'gradient', color: 6, vary: true, cap: 'pop', capWords: 2, font: 'anton', headlines: true, music: 'lofi', title: 'POV: Monday meeting' },
     caption: 'Every. Single. Week. 😩', hashtags: ['pov', 'office', 'relatable', 'comedy', 'work'],
     scenes: [

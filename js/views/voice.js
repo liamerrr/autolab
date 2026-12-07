@@ -12,11 +12,7 @@ const TEMPLATES = [
   ['Gefühle (Thorsten)', '[neutral] Okay. Ganz ruhig bleiben.\n[wütend] Wer hat meinen Döner aus dem Kühlschrank gegessen?!\n[flüstern] Ich weiß, dass du es warst.\n[müde] Ach, egal. Ich geh schlafen.', false, 'de_DE-thorsten_emotional-medium'],
   ['English hook', 'Stop scrolling. [pause]\nThis is the one trick that saved me three hours every single week.\nYou write everything down the night before. That is it.\nFollow for more simple habits that actually work.', false, 'en_US-ryan-high'],
 ];
-const PRESETS = {
-  normal: { tempo: 1, pitch: 1, expr: 1, fx: 'none' }, hype: { tempo: 1.18, pitch: 1.06, expr: 1.25, fx: 'none' },
-  erzaehler: { tempo: 0.92, pitch: 0.95, expr: 0.9, fx: 'hall' }, doku: { tempo: 0.95, pitch: 0.92, expr: 0.7, fx: 'none' },
-  chipmunk: { tempo: 1.1, pitch: 1.55, expr: 1.1, fx: 'none' }, monster: { tempo: 0.9, pitch: 0.66, expr: 1, fx: 'hall' }
-};
+const PRESETS = Object.fromEntries(CHARACTERS.map(c => [c.id, { tempo: c.tempo, pitch: c.pitch, expr: c.expr, fx: c.fx }]));
 let allVoices = null, storedSet = new Set();
 async function refreshStored() {
   try { storedSet = new Set(await engine.stored()); } catch { storedSet = new Set(); }
@@ -61,7 +57,9 @@ App.view('voice', {
     const bind = (id, key) => $('#' + id).addEventListener('input', e => { VS[key] = +e.target.value; saveVS(); this.syncSound(); });
     bind('tempo', 'tempo'); bind('pitch', 'pitch'); bind('expr', 'expr'); bind('gap', 'gap');
     $$('#fxChips button').forEach(b => b.onclick = () => { VS.fx = b.dataset.fx; saveVS(); this.syncSound(); });
-    $$('#presetChips button').forEach(b => b.onclick = () => { Object.assign(VS, PRESETS[b.dataset.preset]); saveVS(); this.syncSound(); });
+    $('#presetChips').innerHTML = CHARACTERS.map(c => `<button data-preset="${c.id}" title="${esc(c.desc)}"><span>${c.icon}</span><b>${esc(c.label)}</b><small>${esc(c.desc)}</small></button>`).join('');
+    $$('#presetChips button').forEach(b => b.onclick = () => { applyCharacter(b.dataset.preset); this.syncSound(); this.previewChar(); });
+    App.on('character', () => this.syncSound());
     $('#loudT').onchange = e => { VS.loud = e.target.checked; saveVS(); };
     // Ergebnis
     $('#genBtn').onclick = () => this.generate();
@@ -191,6 +189,21 @@ App.view('voice', {
       this.prog(1, `Hörprobe: ${voiceLabel(key)}`); refreshStored();
     } catch (e) { this.fail(e); }
     finally { this.busy = false; btn.disabled = false; }
+  },
+  /** Kurze Hörprobe mit dem gewählten Charakter */
+  async previewChar() {
+    if (this.busy || this.charBusy) return; this.charBusy = true;
+    try {
+      const key = VS.slots[VS.active].voice; if (key === NO_VOICE) return;
+      const c = currentCharacter(); const lang = langOf(realVoice(key));
+      const line = lang === 'de' ? `Hallo! Ich bin ${c ? c.label : 'deine Stimme'}.` : `Hi! This is ${c ? c.label : 'your voice'}.`;
+      const parts = await synthSegments([{ text: line, slot: VS.active, emo: null, pauseBefore: 0, scene: 0 }], (f, m) => this.prog(f, m));
+      const mix = await renderMix(parts, { gap: 0, pitch: VS.pitch, fx: VS.fx, loud: VS.loud });
+      if (this.charAudio) this.charAudio.pause();
+      this.charAudio = new Audio(URL.createObjectURL(wavBlob(mix.pcm, mix.sampleRate))); this.charAudio.play().catch(() => {});
+      this.prog(1, `Hörprobe: ${c ? c.icon + ' ' + c.label : 'eigene Einstellung'} mit ${voiceLabel(realVoice(key))}`);
+    } catch (e) { this.fail(e); }
+    finally { this.charBusy = false; }
   },
   fail(e) { console.error(e); this.prog(1, '⚠ ' + e.message); App.emit('engine', { s: 'err', msg: 'Fehler – erneut versuchen' }); },
   async polish() {

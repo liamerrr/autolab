@@ -239,6 +239,14 @@ textarea.script:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px 
 .capline .w.on{color:var(--ink);font-weight:700}
 .capline .w.done{color:var(--ink2)}
 
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.chars button{border:1px solid var(--line2);background:var(--bg2);border-radius:11px;padding:7px 8px;text-align:left;display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center;min-width:0}
+.chars button span{font-size:20px;grid-row:span 2}
+.chars button b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chars button small{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chars button:hover{border-color:var(--acc)}
+.chars button[aria-pressed="true"]{border-color:var(--acc);background:var(--accSoft);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+
 /* ---------- Transkription ---------- */
 .media{width:100%;border-radius:12px;background:#000;max-height:420px;display:block}
 .segs{display:flex;flex-direction:column;gap:2px;max-height:560px;overflow:auto;margin-top:6px}

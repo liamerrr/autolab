@@ -1,57 +1,86 @@
 {
-  "ortBase": "piper/",
-  "phWasm": "piper/phonemize.wasm",
-  "phData": [
-    "piper/phonemize.data.0.wasm",
-    "piper/phonemize.data.1.wasm"
-  ],
-  "voices": {
-    "de_DE-thorsten-low": {
-      "label": "Thorsten",
-      "desc": "Männlich, klar – in Autolab enthalten",
-      "g": "m",
-      "size": 63104526,
-      "json": "voices/thorsten.json",
-      "parts": [
-        "voices/thorsten.onnx.0.wasm",
-        "voices/thorsten.onnx.1.wasm",
-        "voices/thorsten.onnx.2.wasm",
-        "voices/thorsten.onnx.3.wasm",
-        "voices/thorsten.onnx.4.wasm"
-      ]
-    },
-    "de_DE-eva_k-x_low": {
-      "label": "Eva",
-      "desc": "Weiblich, schnell geladen – in Autolab enthalten",
-      "g": "w",
-      "size": 20628813,
-      "json": "voices/eva.json",
-      "parts": [
-        "voices/eva.onnx.0.wasm",
-        "voices/eva.onnx.1.wasm"
-      ]
-    }
+ "ortBase": "piper/",
+ "phWasm": "piper/phonemize.wasm",
+ "phData": [
+  "piper/phonemize.data.0.wasm",
+  "piper/phonemize.data.1.wasm"
+ ],
+ "voices": {
+  "de_DE-thorsten-low": {
+   "label": "Thorsten",
+   "desc": "Deutsch · männlich, klar",
+   "g": "m",
+   "size": 18657439,
+   "json": "voices2/thorsten.json",
+   "parts": [
+    "voices2/thorsten.onnx.0.wasm",
+    "voices2/thorsten.onnx.1.wasm"
+   ]
   },
-  "stt": {
-    "de": {
-      "label": "Deutsch",
-      "size": 46476437,
-      "parts": [
-        "stt/de.tgz.0.wasm",
-        "stt/de.tgz.1.wasm",
-        "stt/de.tgz.2.wasm",
-        "stt/de.tgz.3.wasm"
-      ]
-    },
-    "en": {
-      "label": "Englisch",
-      "size": 41184862,
-      "parts": [
-        "stt/en.tgz.0.wasm",
-        "stt/en.tgz.1.wasm",
-        "stt/en.tgz.2.wasm",
-        "stt/en.tgz.3.wasm"
-      ]
-    }
+  "de_DE-eva_k-x_low": {
+   "label": "Eva",
+   "desc": "Deutsch · weiblich, freundlich",
+   "g": "w",
+   "size": 7957652,
+   "json": "voices2/eva.json",
+   "parts": [
+    "voices2/eva.onnx.0.wasm"
+   ]
+  },
+  "en_US-ryan-medium": {
+   "label": "Ryan",
+   "desc": "English · male, the classic narrator",
+   "g": "m",
+   "size": 25778906,
+   "json": "voices2/ryan.json",
+   "parts": [
+    "voices2/ryan.onnx.0.wasm",
+    "voices2/ryan.onnx.1.wasm"
+   ]
+  },
+  "en_US-amy-low": {
+   "label": "Amy",
+   "desc": "English · female, bright",
+   "g": "w",
+   "size": 18657434,
+   "json": "voices2/amy.json",
+   "parts": [
+    "voices2/amy.onnx.0.wasm",
+    "voices2/amy.onnx.1.wasm"
+   ]
+  },
+  "en_GB-alan-low": {
+   "label": "Alan",
+   "desc": "English (UK) · male, documentary",
+   "g": "m",
+   "size": 18657429,
+   "json": "voices2/alan.json",
+   "parts": [
+    "voices2/alan.onnx.0.wasm",
+    "voices2/alan.onnx.1.wasm"
+   ]
   }
+ },
+ "stt": {
+  "de": {
+   "label": "Deutsch",
+   "size": 46476437,
+   "parts": [
+    "stt/de.tgz.0.wasm",
+    "stt/de.tgz.1.wasm",
+    "stt/de.tgz.2.wasm",
+    "stt/de.tgz.3.wasm"
+   ]
+  },
+  "en": {
+   "label": "Englisch",
+   "size": 41184862,
+   "parts": [
+    "stt/en.tgz.0.wasm",
+    "stt/en.tgz.1.wasm",
+    "stt/en.tgz.2.wasm",
+    "stt/en.tgz.3.wasm"
+   ]
+  }
+ }
 }
